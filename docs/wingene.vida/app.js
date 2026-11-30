@@ -1280,14 +1280,45 @@
       const hasAi = entry.comentarioVida && entry.comentarioVida.trim().length > 0;
       const hasWingene = entry.comentarioWingene && entry.comentarioWingene.trim().length > 0;
       if (hasAi || hasWingene) {
-        const wingeneRefs = (entry.referenciasWingene || '')
-          .split(/[\n,;]+/)
-          .map((u) => u.trim().replace(/^https?:\/\//i, ''))
-          .filter((u, idx, arr) => u.length > 0 && arr.indexOf(u) === idx);
+        const parseWingeneRefs = (raw) => {
+          const seen = new Set();
+          const list = [];
+          for (const line of String(raw || '').split(/[\n;]+/)) {
+            const trimmed = line.trim();
+            if (!trimmed) continue;
+            const parts = trimmed.includes('|') ? [trimmed] : trimmed.split(',');
+            for (const part of parts) {
+              const p = part.trim();
+              if (!p) continue;
+              const pipeIdx = p.lastIndexOf('|');
+              const explicitTitle = pipeIdx !== -1 ? p.slice(0, pipeIdx).trim() : '';
+              const url = (pipeIdx !== -1 ? p.slice(pipeIdx + 1) : p)
+                .trim()
+                .replace(/^https?:\/\//i, '');
+              if (!url || seen.has(url)) continue;
+              seen.add(url);
+              let title = explicitTitle;
+              if (!title) {
+                const clean = url.split(/[?#]/)[0].replace(/\/+$/, '');
+                const last = clean.split('/').pop() || url;
+                const slug = last
+                  .replace(/\.(html?|md)$/i, '')
+                  .replace(/^\d{4}-\d{2}-\d{2}-/, '')
+                  .replace(/[-_]+/g, ' ')
+                  .replace(/\s+/g, ' ')
+                  .trim();
+                title = slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : url;
+              }
+              list.push({ title, url });
+            }
+          }
+          return list;
+        };
+        const wingeneRefs = parseWingeneRefs(entry.referenciasWingene);
         const wingeneRefsHtml = wingeneRefs.length > 0
           ? `<div class="wingene-refs">
               <span class="wingene-refs-label">Leituras relacionadas:</span>
-              ${wingeneRefs.map((ref) => `<a class="wingene-ref-link" href="https://${escapeHtml(ref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref)}</a>`).join('')}
+              ${wingeneRefs.map(({ title, url }) => `<a class="wingene-ref-link" href="https://${escapeHtml(url)}" title="https://${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>`).join('')}
             </div>`
           : '';
         const wingeneHtml = hasWingene
