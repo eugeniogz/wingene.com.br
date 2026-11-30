@@ -84,6 +84,12 @@ const GoogleDriveService = {
     if (rec.observacao && String(rec.observacao).trim() !== '') map.observacao = rec.observacao;
     if (rec.tags && String(rec.tags).trim() !== '') map.tags = rec.tags;
     if (rec.comentarioVida && String(rec.comentarioVida).trim() !== '') map.comentarioVida = rec.comentarioVida;
+    if (rec.comentarioWingene && String(rec.comentarioWingene).trim() !== '') {
+      map.comentarioWingene = rec.comentarioWingene;
+    }
+    if (rec.referenciasWingene && String(rec.referenciasWingene).trim() !== '') {
+      map.referenciasWingene = rec.referenciasWingene;
+    }
     if (rec.palavraChave && String(rec.palavraChave).trim() !== '') map.palavraChave = rec.palavraChave;
     if (typeof rec.versao === 'number' && rec.versao !== 1) map.versao = rec.versao;
     if (typeof rec.deletado === 'number' && rec.deletado !== 0) map.deletado = rec.deletado;

@@ -1278,7 +1278,25 @@
       // Bloco de Resultados da IA (Somente Leitura)
       let aiHtml = '';
       const hasAi = entry.comentarioVida && entry.comentarioVida.trim().length > 0;
-      if (hasAi) {
+      const hasWingene = entry.comentarioWingene && entry.comentarioWingene.trim().length > 0;
+      if (hasAi || hasWingene) {
+        const wingeneRefs = (entry.referenciasWingene || '')
+          .split(/[\n,;]+/)
+          .map((u) => u.trim().replace(/^https?:\/\//i, ''))
+          .filter((u, idx, arr) => u.length > 0 && arr.indexOf(u) === idx);
+        const wingeneRefsHtml = wingeneRefs.length > 0
+          ? `<div class="wingene-refs">
+              <span class="wingene-refs-label">Leituras relacionadas:</span>
+              ${wingeneRefs.map((ref) => `<a class="wingene-ref-link" href="https://${escapeHtml(ref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref)}</a>`).join('')}
+            </div>`
+          : '';
+        const wingeneHtml = hasWingene
+          ? `<div class="wingene-philosophy-box">
+              <div class="wingene-philosophy-title">Filosofia Wingene</div>
+              <p class="wingene-philosophy-text">${escapeHtml(entry.comentarioWingene)}</p>
+              ${wingeneRefsHtml}
+            </div>`
+          : '';
         aiHtml = `
           <div class="ai-insight-box">
             <div class="ai-header">
@@ -1288,9 +1306,10 @@
               </span>
               <span class="ai-badge-readonly">Somente-leitura</span>
             </div>
-            <p class="ai-comment">"${escapeHtml(entry.comentarioVida)}"</p>
+            ${hasAi ? `<p class="ai-comment">"${escapeHtml(entry.comentarioVida)}"</p>` : ''}
             ${entry.palavraChave ? `<span class="ai-keyword-tag">Palavra-chave: ${escapeHtml(entry.palavraChave)}</span>` : ''}
             ${entry.observacao ? `<div class="ai-observation">${escapeHtml(entry.observacao)}</div>` : ''}
+            ${wingeneHtml}
           </div>
         `;
       }

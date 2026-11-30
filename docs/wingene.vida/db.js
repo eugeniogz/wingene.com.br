@@ -132,6 +132,8 @@ const DBService = {
       observacao: raw.observacao || '',
       tags: raw.tags || '',
       comentarioVida: raw.comentarioVida || '',
+      comentarioWingene: raw.comentarioWingene || '',
+      referenciasWingene: raw.referenciasWingene || '',
       palavraChave: raw.palavraChave || '',
       lastModified: raw.lastModified || nowIso,
       versao: raw.versao || 1,
