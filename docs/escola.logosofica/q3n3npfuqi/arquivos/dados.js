@@ -1,19 +1,8 @@
 window.SCRATCH_SHOWCASE = {
-  "generatedAt": "2026-11-23T22:24:43.026Z",
+  "generatedAt": "2026-12-02T11:56:06.415Z",
   "mode": "website",
   "studentName": "Beatriz",
   "projects": [
-    {
-      "id": "progeto",
-      "title": "progeto",
-      "student": "Beatriz",
-      "htmlPath": "arquivos/projetos/progeto.html",
-      "sb3Path": "arquivos/sb3/progeto.sb3",
-      "thumbPath": "arquivos/thumbs/progeto.svg",
-      "sb3Name": "progeto.sb3",
-      "sizeBytes": 4680,
-      "modifiedAt": "2026-11-18T17:13:02.000Z"
-    },
     {
       "id": "beatriz-1-0",
       "title": "Beatriz 1.0",
