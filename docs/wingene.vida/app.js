@@ -1314,11 +1314,23 @@
           }
           return list;
         };
+        const toSafeHttpsUrl = (url) => {
+          const hashIdx = url.indexOf('#');
+          if (hashIdx === -1) return `https://${url}`;
+          const base = url.slice(0, hashIdx);
+          const rawFrag = url.slice(hashIdx + 1);
+          if (!rawFrag) return `https://${base}`;
+          let decoded = rawFrag;
+          try {
+            decoded = decodeURIComponent(rawFrag);
+          } catch (_) {}
+          return `https://${base}#${encodeURIComponent(decoded)}`;
+        };
         const wingeneRefs = parseWingeneRefs(entry.referenciasWingene);
         const wingeneRefsHtml = wingeneRefs.length > 0
           ? `<div class="wingene-refs">
               <span class="wingene-refs-label">Leituras relacionadas:</span>
-              ${wingeneRefs.map(({ title, url }) => `<a class="wingene-ref-link" href="https://${escapeHtml(url)}" title="https://${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>`).join('')}
+              ${wingeneRefs.map(({ title, url }) => `<a class="wingene-ref-link" href="${escapeHtml(toSafeHttpsUrl(url))}" title="https://${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>`).join('')}
             </div>`
           : '';
         const wingeneHtml = hasWingene
