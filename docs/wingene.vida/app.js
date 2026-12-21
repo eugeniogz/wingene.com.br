@@ -35,6 +35,9 @@
     driveSyncIcon: document.getElementById('driveSyncIcon'),
     driveSyncText: document.getElementById('driveSyncText'),
     btnLock: document.getElementById('btnLock'),
+    btnToggleTheme: document.getElementById('btnToggleTheme'),
+    themeIconSun: document.getElementById('themeIconSun'),
+    themeIconMoon: document.getElementById('themeIconMoon'),
     btnSettings: document.getElementById('btnSettings'),
     btnNewEntryHeader: document.getElementById('btnNewEntryHeader'),
     fabNewEntry: document.getElementById('fabNewEntry'),
@@ -1316,10 +1319,14 @@
         };
         const toSafeHttpsUrl = (url) => {
           const hashIdx = url.indexOf('#');
-          if (hashIdx === -1) return `https://${url}`;
-          const base = url.slice(0, hashIdx);
-          const rawFrag = url.slice(hashIdx + 1);
-          if (!rawFrag) return `https://${base}`;
+          const base = hashIdx === -1 ? url : url.slice(0, hashIdx);
+          const rawFrag = hashIdx === -1 ? '' : url.slice(hashIdx + 1);
+          if (!rawFrag) {
+            if (base.toLowerCase().startsWith('blog.wingene.com.br/')) {
+              return `https://${base}#main-content`;
+            }
+            return `https://${base}`;
+          }
           let decoded = rawFrag;
           try {
             decoded = decodeURIComponent(rawFrag);
@@ -2175,6 +2182,13 @@
 
     // Header & Navegação
     elements.btnLock.addEventListener('click', showLockScreen);
+    if (elements.btnToggleTheme) {
+      elements.btnToggleTheme.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        applyTheme(next, true);
+      });
+    }
     elements.brandHomeBtn.addEventListener('click', () => {
       state.activePilar = 'ALL';
       state.searchQuery = '';
@@ -2429,6 +2443,40 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#039;');
   }
+
+  function applyTheme(theme, persist = false) {
+    const resolved = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', resolved);
+    if (persist) {
+      try {
+        localStorage.setItem('wingene_vida_theme', resolved);
+      } catch (_) {}
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', resolved === 'light' ? '#ffffff' : '#0b0f19');
+    }
+    if (elements.themeIconSun && elements.themeIconMoon) {
+      elements.themeIconSun.classList.toggle('hidden', resolved === 'light');
+      elements.themeIconMoon.classList.toggle('hidden', resolved !== 'light');
+    }
+  }
+
+  function initTheme() {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('wingene_vida_theme');
+    } catch (_) {}
+    if (saved === 'light' || saved === 'dark') {
+      applyTheme(saved, false);
+    } else {
+      const prefersLight = window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: light)').matches;
+      applyTheme(prefersLight ? 'light' : 'dark', false);
+    }
+  }
+
+  initTheme();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initApp);

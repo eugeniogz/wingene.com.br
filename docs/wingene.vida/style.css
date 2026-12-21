@@ -14,15 +14,15 @@
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
 
-  /* Pilares do Método VIDA */
-  --pilar-v: #10b981; /* Valores - Esmeralda */
-  --pilar-v-bg: rgba(16, 185, 129, 0.12);
-  --pilar-i: #f43f5e; /* Imperfeições - Rubi */
-  --pilar-i-bg: rgba(244, 63, 94, 0.12);
-  --pilar-d: #6366f1; /* Decisões - Índigo */
-  --pilar-d-bg: rgba(99, 102, 241, 0.12);
-  --pilar-a: #f59e0b; /* Atenção - Dourado */
-  --pilar-a-bg: rgba(245, 158, 11, 0.12);
+  /* Pilares do Método VIDA (Paridade com AppColors Modo Escuro do Flutter) */
+  --pilar-v: #E53935; /* Valores - Vermelho vibrante */
+  --pilar-v-bg: rgba(229, 57, 53, 0.15);
+  --pilar-i: #FFB300; /* Imperfeições - Ouro/Âmbar rico */
+  --pilar-i-bg: rgba(255, 179, 0, 0.15);
+  --pilar-d: #43A047; /* Decisões - Verde vibrante */
+  --pilar-d-bg: rgba(67, 160, 71, 0.15);
+  --pilar-a: #5C6BC0; /* Atenção - Azul índigo sofisticado */
+  --pilar-a-bg: rgba(92, 107, 192, 0.15);
 
   /* Destaque de IA / Tutor da Vida */
   --ai-accent: #a855f7;
@@ -38,6 +38,50 @@
   --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.25);
   --transition-fast: 0.18s ease;
   --transition-smooth: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tema Claro (Paridade com AppColors Modo Claro do Flutter) */
+[data-theme="light"] {
+  --bg-main: #ffffff;
+  --bg-surface: #faf8f5;
+  --bg-surface-elevated: #f3efe9;
+  --bg-surface-hover: #ebe5dc;
+  --border-subtle: rgba(26, 26, 26, 0.12);
+  --border-focus: #2f367a;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted: #777777;
+
+  /* Pilares VIDA (Modo Claro do Flutter) */
+  --pilar-v: #b01010;
+  --pilar-v-bg: rgba(176, 16, 16, 0.10);
+  --pilar-i: #909000;
+  --pilar-i-bg: rgba(144, 144, 0, 0.12);
+  --pilar-d: #0f9010;
+  --pilar-d-bg: rgba(15, 144, 16, 0.10);
+  --pilar-a: #303080;
+  --pilar-a-bg: rgba(48, 48, 128, 0.10);
+
+  --ai-accent: #7c3aed;
+  --ai-glow: rgba(124, 58, 237, 0.12);
+  --ai-gradient: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(47, 54, 122, 0.08));
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.10), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 16px rgba(47, 54, 122, 0.18);
+}
+
+[data-theme="light"] .lock-screen-container {
+  background: radial-gradient(circle at top center, #f3efe9 0%, #ffffff 75%);
+}
+
+[data-theme="light"] .lock-card,
+[data-theme="light"] .app-header {
+  background: rgba(250, 248, 245, 0.9);
+}
+
+[data-theme="light"] .filter-chip.chip-i.active {
+  color: #ffffff;
 }
 
 * {
@@ -447,25 +491,25 @@ select:focus {
 
 .filter-chip.chip-v.active {
   background: var(--pilar-v);
-  color: #022c22;
+  color: #ffffff;
   border-color: var(--pilar-v);
 }
 
 .filter-chip.chip-i.active {
   background: var(--pilar-i);
-  color: #4c0519;
+  color: #1a1300;
   border-color: var(--pilar-i);
 }
 
 .filter-chip.chip-d.active {
   background: var(--pilar-d);
-  color: #1e1b4b;
+  color: #ffffff;
   border-color: var(--pilar-d);
 }
 
 .filter-chip.chip-a.active {
   background: var(--pilar-a);
-  color: #451a03;
+  color: #ffffff;
   border-color: var(--pilar-a);
 }
 
