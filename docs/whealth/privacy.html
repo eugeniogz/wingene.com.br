@@ -12,14 +12,14 @@
 
   <!-- Site Header -->
   <header class="site-header">
-    <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+    <a href="#main-content" class="skip-link visually-hidden" data-pt="Pular para o conteúdo principal" data-en="Skip to main content">Pular para o conteúdo principal</a>
     <div class="container nav-wrap">
       <a href="index.html" class="brand-logo">
         <img src="assets/icon_transparent.png" alt="Whealth" width="40" height="40">
         <span>Whealth</span>
         <span class="brand-badge">Wingene</span>
       </a>
-      <nav class="main-nav" aria-label="Principal">
+      <nav class="main-nav" aria-label="Principal" data-pt-aria-label="Principal" data-en-aria-label="Main">
         <button
           class="menu-button"
           type="button"
@@ -32,15 +32,15 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="index.html#features">Recursos</a></li>
-          <li><a href="index.html#radar">Radar 6 Eixos</a></li>
-          <li><a href="index.html#humor">Humor &amp; Biometria</a></li>
-          <li><a href="index.html#garmin">Integrações</a></li>
-          <li><a href="privacy.html" class="active" aria-current="page">Privacidade</a></li>
-          <li><a href="terms.html">Termos</a></li>
+          <li><a href="index.html#features" data-pt="Recursos" data-en="Features">Recursos</a></li>
+          <li><a href="index.html#radar" data-pt="Radar 6 Eixos" data-en="6-Axis Radar">Radar 6 Eixos</a></li>
+          <li><a href="index.html#humor" data-pt="Humor &amp; Biometria" data-en="Mood &amp; Biometrics">Humor &amp; Biometria</a></li>
+          <li><a href="index.html#garmin" data-pt="Integrações" data-en="Integrations">Integrações</a></li>
+          <li><a href="privacy.html" class="active" aria-current="page" data-pt="Privacidade" data-en="Privacy">Privacidade</a></li>
+          <li><a href="terms.html" data-pt="Termos" data-en="Terms">Termos</a></li>
         </ul>
       </nav>
-      <a href="index.html" class="btn-header">Voltar ao Site</a>
+      <a href="index.html" class="btn-header" data-pt="Voltar ao Site" data-en="Back to Site">Voltar ao Site</a>
     </div>
   </header>
 
@@ -48,14 +48,14 @@
     <div class="container">
 
       <div class="legal-header">
-        <div class="lang-switcher" role="group" aria-label="Idioma da política de privacidade">
+        <div class="lang-switcher" role="group" aria-label="Idioma da política de privacidade" data-pt-aria-label="Idioma da política de privacidade" data-en-aria-label="Privacy policy language">
           <button type="button" class="lang-btn active" onclick="switchLanguage('pt')" id="btn-pt" aria-pressed="true">🇧🇷 Português</button>
           <button type="button" class="lang-btn" onclick="switchLanguage('en')" id="btn-en" aria-pressed="false">🇺🇸 English</button>
         </div>
-        <h1 id="page-title">Política de Privacidade</h1>
+        <h1 id="page-title" data-pt="Política de Privacidade" data-en="Privacy Policy">Política de Privacidade</h1>
         <p class="legal-meta">
-          <strong>Wingene Software</strong> • Aplicativo Whealth<br>
-          <span id="date-label">Última atualização: 16 de Novembro de 2026</span> • Versão 2.2
+          <strong>Wingene Software</strong> • <span data-pt="Aplicativo Whealth" data-en="Whealth App">Aplicativo Whealth</span><br>
+          <span id="date-label" data-pt="Última atualização: 22 de Dezembro de 2026" data-en="Last updated: December 22, 2026">Última atualização: 22 de Dezembro de 2026</span> • <span data-pt="Versão 2.3" data-en="Version 2.3">Versão 2.3</span>
         </p>
       </div>
 
@@ -111,6 +111,7 @@
           <li><strong>Garmin Activity API:</strong> Acesso autorizado a resumos de treinos (<code>Activities</code>), detalhes de voltas (<code>Activity Details</code>) e arquivos binários originais <code>.FIT</code> (<code>Activity Files</code>) para extração da telemetria de natação e corrida.</li>
           <li><strong>Garmin Health API:</strong> Acesso autorizado a resumos diários (<code>Dailies</code>), registros de sono (<code>Sleeps</code>), estresse/VFC (<code>Stress Details</code>) e composição corporal (<code>Body Composition</code> — peso corporal).</li>
           <li><strong>Autenticação OAuth 2.0 PKCE e Webhooks:</strong> A conexão é estabelecida diretamente nos servidores oficiais da Garmin. O Whealth processa webhooks obrigatórios de <strong>Deregistrations</strong> (desconexão imediata e revogação de tokens) e <strong>User Permissions Changes</strong> (atualização de escopo).</li>
+          <li><strong>Uso estrito e política de IA/ML:</strong> Os dados obtidos por meio do Garmin Connect™ nunca são utilizados para publicidade, mineração de dados, treinamento de modelos de inteligência artificial ou aprendizado de máquina (IA/ML), nem compartilhados com terceiros.</li>
         </ul>
 
         <h3>3.2. Apple HealthKit (iOS) e Android Health Connect</h3>
@@ -214,6 +215,7 @@
           <li><strong>Garmin Activity API:</strong> Authorized access to workout summaries (<code>Activities</code>), lap-by-lap telemetry (<code>Activity Details</code>), and original binary files (<code>Activity Files .FIT</code>) to extract swimming stroke metrics and running cadence.</li>
           <li><strong>Garmin Health API:</strong> Authorized access to daily summaries (<code>Dailies</code>), sleep logs (<code>Sleeps</code>), stress/HRV (<code>Stress Details</code>), and body weight (<code>Body Composition</code>).</li>
           <li><strong>OAuth 2.0 PKCE &amp; Mandatory Webhooks:</strong> Authentication is conducted directly on Garmin's secure servers. Whealth supports mandatory <strong>Deregistrations</strong> webhooks (immediate token revocation and disconnection) and <strong>User Permissions Changes</strong> webhooks.</li>
+          <li><strong>Strict usage &amp; AI/ML policy:</strong> Data obtained via Garmin Connect™ is never used for advertising, data mining, training artificial intelligence or machine learning (AI/ML) models, or shared with third parties.</li>
         </ul>
 
         <h3>3.2. Apple HealthKit (iOS) and Android Health Connect</h3>
@@ -276,36 +278,36 @@
             <img src="assets/icon_transparent.png" alt="Whealth" width="40" height="40">
             <span>Whealth</span>
           </div>
-          <p>
+          <p data-pt="Análise biomecânica avançada, constância esportiva e saúde circadiana. Desenvolvido por Wingene Software." data-en="Advanced biomechanical analytics, sports consistency, and circadian health. Developed by Wingene Software.">
             Análise biomecânica avançada, constância esportiva e saúde circadiana. Desenvolvido por Wingene Software.
           </p>
         </div>
         <div class="footer-col">
-          <h4>Navegação</h4>
+          <h4 data-pt="Navegação" data-en="Navigation">Navegação</h4>
           <ul>
-            <li><a href="index.html#features">Recursos</a></li>
-            <li><a href="index.html#radar">Radar Biomecânico</a></li>
-            <li><a href="index.html#humor">Humor &amp; Biometria</a></li>
-            <li><a href="index.html#garmin">Integrações</a></li>
+            <li><a href="index.html#features" data-pt="Recursos" data-en="Features">Recursos</a></li>
+            <li><a href="index.html#radar" data-pt="Radar Biomecânico" data-en="Biomechanical Radar">Radar Biomecânico</a></li>
+            <li><a href="index.html#humor" data-pt="Humor &amp; Biometria" data-en="Mood &amp; Biometrics">Humor &amp; Biometria</a></li>
+            <li><a href="index.html#garmin" data-pt="Integrações" data-en="Integrations">Integrações</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Legal</h4>
+          <h4 data-pt="Legal" data-en="Legal">Legal</h4>
           <ul>
-            <li><a href="privacy.html" aria-current="page">Política de Privacidade</a></li>
-            <li><a href="terms.html">Termos de Uso</a></li>
+            <li><a href="privacy.html" aria-current="page" data-pt="Política de Privacidade" data-en="Privacy Policy">Política de Privacidade</a></li>
+            <li><a href="terms.html" data-pt="Termos de Uso" data-en="Terms of Use">Termos de Uso</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Contato</h4>
+          <h4 data-pt="Contato" data-en="Contact">Contato</h4>
           <p>Wingene Software</p>
           <p><a href="mailto:contato@wingene.com.br">contato@wingene.com.br</a></p>
           <p><a href="https://www.wingene.com.br" target="_blank" rel="noopener noreferrer">www.wingene.com.br</a></p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Wingene Software. Todos os direitos reservados.</span>
-        <span>Garmin Connect™ é marca registrada da Garmin Ltd. ou de suas subsidiárias.</span>
+        <span data-pt="&copy; 2026 Wingene Software. Todos os direitos reservados." data-en="&copy; 2026 Wingene Software. All rights reserved.">&copy; 2026 Wingene Software. Todos os direitos reservados.</span>
+        <span data-pt="Garmin Connect™ é marca registrada da Garmin Ltd. ou de suas subsidiárias." data-en="Garmin Connect™ is a trademark of Garmin Ltd. or its subsidiaries.">Garmin Connect™ é marca registrada da Garmin Ltd. ou de suas subsidiárias.</span>
       </div>
     </div>
   </footer>
@@ -367,34 +369,32 @@
 
   <script>
     function switchLanguage(lang) {
+      const isEn = lang === 'en';
       const ptContent = document.getElementById('content-pt');
       const enContent = document.getElementById('content-en');
       const btnPt = document.getElementById('btn-pt');
       const btnEn = document.getElementById('btn-en');
-      const title = document.getElementById('page-title');
-      const dateLabel = document.getElementById('date-label');
+      const attr = isEn ? 'data-en' : 'data-pt';
+      const ariaAttr = isEn ? 'data-en-aria-label' : 'data-pt-aria-label';
 
-      if (lang === 'en') {
-        ptContent.style.display = 'none';
-        enContent.style.display = 'block';
-        btnPt.classList.remove('active');
-        btnEn.classList.add('active');
-        btnPt.setAttribute('aria-pressed', 'false');
-        btnEn.setAttribute('aria-pressed', 'true');
-        title.innerText = 'Privacy Policy';
-        dateLabel.innerText = 'Last updated: November 16, 2026';
-        document.documentElement.lang = 'en';
-      } else {
-        ptContent.style.display = 'block';
-        enContent.style.display = 'none';
-        btnEn.classList.remove('active');
-        btnPt.classList.add('active');
-        btnEn.setAttribute('aria-pressed', 'false');
-        btnPt.setAttribute('aria-pressed', 'true');
-        title.innerText = 'Política de Privacidade';
-        dateLabel.innerText = 'Última atualização: 16 de Novembro de 2026';
-        document.documentElement.lang = 'pt-BR';
-      }
+      ptContent.style.display = isEn ? 'none' : 'block';
+      enContent.style.display = isEn ? 'block' : 'none';
+      btnPt.classList.toggle('active', !isEn);
+      btnEn.classList.toggle('active', isEn);
+      btnPt.setAttribute('aria-pressed', String(!isEn));
+      btnEn.setAttribute('aria-pressed', String(isEn));
+
+      document.querySelectorAll('[data-pt][data-en]').forEach((el) => {
+        el.textContent = el.getAttribute(attr);
+      });
+      document.querySelectorAll('[data-pt-aria-label][data-en-aria-label]').forEach((el) => {
+        el.setAttribute('aria-label', el.getAttribute(ariaAttr));
+      });
+
+      document.title = isEn
+        ? 'Privacy Policy | Whealth - Wingene Software'
+        : 'Política de Privacidade | Whealth - Wingene Software';
+      document.documentElement.lang = isEn ? 'en' : 'pt-BR';
     }
 
     const urlParams = new URLSearchParams(window.location.search);
