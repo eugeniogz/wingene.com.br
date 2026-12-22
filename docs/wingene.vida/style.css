@@ -13,6 +13,9 @@
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
+  --accent: #38bdf8;
+  --danger-text: #fb7185;
+  --bg-code: rgba(0, 0, 0, 0.32);
 
   /* Pilares do Método VIDA (Paridade com AppColors Modo Escuro do Flutter) */
   --pilar-v: #E53935; /* Valores - Vermelho vibrante */
@@ -50,7 +53,10 @@
   --border-focus: #2f367a;
   --text-primary: #1a1a1a;
   --text-secondary: #555555;
-  --text-muted: #777777;
+  --text-muted: #6b7280;
+  --accent: #1d4ed8;
+  --danger-text: #dc2626;
+  --bg-code: #ebe5dc;
 
   /* Pilares VIDA (Modo Claro do Flutter) */
   --pilar-v: #b01010;
@@ -82,6 +88,32 @@
 
 [data-theme="light"] .filter-chip.chip-i.active {
   color: #ffffff;
+}
+
+[data-theme="light"] .ai-insight-box {
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+[data-theme="light"] .ai-badge-readonly {
+  background: rgba(26, 26, 26, 0.08);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .ai-keyword-tag {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #92400e;
+}
+
+[data-theme="light"] .wingene-philosophy-box {
+  background: rgba(29, 78, 216, 0.06);
+  border-color: rgba(29, 78, 216, 0.25);
+}
+
+[data-theme="light"] .error-banner {
+  color: #991b1b;
+  background: rgba(220, 38, 38, 0.10);
+  border-color: rgba(220, 38, 38, 0.30);
 }
 
 * {
@@ -666,7 +698,7 @@ select:focus {
   gap: 0.35rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #c084fc;
+  color: var(--ai-accent);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -681,7 +713,7 @@ select:focus {
 
 .ai-comment {
   font-size: 0.92rem;
-  color: #e2e8f0;
+  color: var(--text-primary);
   font-style: italic;
   line-height: 1.6;
 }

@@ -392,8 +392,8 @@
         </button>
       </div>
       <div class="modal-body">
-        <div id="drivePasswordAccountNotice" class="hidden" style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 0.75rem; color: #38bdf8; font-size: 0.85rem;">
-          <div>Conta ativa: <strong id="drivePasswordAccountEmail" style="color: #fff;"></strong></div>
+        <div id="drivePasswordAccountNotice" class="hidden" style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--bg-code); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 0.75rem; color: var(--accent); font-size: 0.85rem;">
+          <div>Conta ativa: <strong id="drivePasswordAccountEmail" style="color: var(--text-primary);"></strong></div>
           <button type="button" id="btnSwitchAccountInPasswordModal" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.6rem; white-space: nowrap;">Trocar Conta</button>
         </div>
         <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 0.65rem; line-height: 1.45;">
@@ -416,14 +416,14 @@
         <!-- Seção de Diagnóstico e Recuperação da Nuvem -->
         <div style="margin-top: 0.85rem; border-top: 1px solid var(--border-subtle); padding-top: 0.75rem;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
-            <button type="button" id="btnToggleDrivePasswordDiag" style="background: transparent; border: none; color: #38bdf8; font-size: 0.75rem; cursor: pointer; padding: 0; text-decoration: underline;">
+            <button type="button" id="btnToggleDrivePasswordDiag" style="background: transparent; border: none; color: var(--accent); font-size: 0.75rem; cursor: pointer; padding: 0; text-decoration: underline;">
               🔍 Diagnóstico técnico da nuvem
             </button>
-            <button type="button" id="btnResetDriveAppData" style="background: transparent; border: none; color: #f87171; font-size: 0.75rem; cursor: pointer; padding: 0; text-decoration: underline;">
+            <button type="button" id="btnResetDriveAppData" style="background: transparent; border: none; color: var(--danger-text); font-size: 0.75rem; cursor: pointer; padding: 0; text-decoration: underline;">
               🗑️ Limpar nuvem desta conta
             </button>
           </div>
-          <div id="drivePasswordDiagBox" class="hidden" style="margin-top: 0.6rem; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.6rem; font-family: monospace; font-size: 0.72rem; color: #cbd5e1; max-height: 140px; overflow-y: auto; white-space: pre-wrap; line-height: 1.35;">Carregando detalhes...</div>
+          <div id="drivePasswordDiagBox" class="hidden" style="margin-top: 0.6rem; background: var(--bg-code); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.6rem; font-family: monospace; font-size: 0.72rem; color: var(--text-primary); max-height: 140px; overflow-y: auto; white-space: pre-wrap; line-height: 1.35;">Carregando detalhes...</div>
         </div>
       </div>
       <div class="modal-footer">
@@ -489,15 +489,15 @@
       </div>
       <div class="modal-body">
         <!-- Google Drive Sync Section -->
-        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #38bdf8;">Sincronização com Google Drive</h4>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--accent);">Sincronização com Google Drive</h4>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-          Conecte sua conta Google para sincronizar com o arquivo <code style="color:#38bdf8;">diario_sync_master.json</code> do aplicativo móvel Wingene Vida.
+          Conecte sua conta Google para sincronizar com o arquivo <code style="color: var(--accent);">diario_sync_master.json</code> do aplicativo móvel Wingene Vida.
         </p>
 
         <div style="background: var(--bg-surface-elevated); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; border: 1px solid var(--border-subtle);">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
             <span style="font-size: 0.85rem; color: var(--text-secondary);">Status da Conexão:</span>
-            <span id="driveStatusBadge" style="font-size: 0.8rem; font-weight: 700; color: #94a3b8;">Desconectado</span>
+            <span id="driveStatusBadge" style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);">Desconectado</span>
           </div>
 
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -512,7 +512,7 @@
             <button type="button" id="btnSwitchAccountSettings" class="btn btn-secondary btn-sm hidden">
               Trocar Conta Google
             </button>
-            <button type="button" id="btnDisconnectDriveModal" class="btn btn-secondary btn-sm hidden" style="color: #fb7185;">
+            <button type="button" id="btnDisconnectDriveModal" class="btn btn-secondary btn-sm hidden" style="color: var(--danger-text);">
               Desconectar
             </button>
           </div>
@@ -531,13 +531,13 @@
             </span>
           </div>
           <div id="driveLastSyncTime" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem;"></div>
-          <div id="driveDiagnosticsBox" style="font-size: 0.72rem; color: #94a3b8; background: rgba(0,0,0,0.25); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-sm); margin-top: 0.75rem;">
-            <div style="font-weight: 600; color: #38bdf8; margin-bottom: 0.25rem;">Diagnóstico do Google Drive (appDataFolder):</div>
+          <div id="driveDiagnosticsBox" style="font-size: 0.72rem; color: var(--text-primary); background: var(--bg-code); border: 1px solid var(--border-subtle); padding: 0.6rem; border-radius: var(--radius-sm); margin-top: 0.75rem;">
+            <div style="font-weight: 600; color: var(--accent); margin-bottom: 0.25rem;">Diagnóstico do Google Drive (appDataFolder):</div>
             <div id="driveDiagDetails" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">Conecte ou sincronize para ver os arquivos encontrados na nuvem.</div>
           </div>
         </div>
 
-        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #38bdf8;">Backup Manual em Arquivo</h4>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--accent);">Backup Manual em Arquivo</h4>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
           Você também pode exportar e importar arquivos de backup JSON em disco a qualquer momento.
         </p>
@@ -554,7 +554,7 @@
           </label>
         </div>
 
-        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #38bdf8;">Segurança & Senha do Diário</h4>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--accent);">Segurança & Senha do Diário</h4>
         <div style="background: var(--bg-surface-elevated); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.75rem;">
           <div class="form-group">
             <label for="changePassNew" style="font-size: 0.8rem;">Nova Senha do Diário</label>
@@ -573,7 +573,7 @@
           </div>
         </div>
 
-        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #38bdf8;">Sobre os Resultados de IA</h4>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--accent);">Sobre os Resultados de IA</h4>
         <p style="font-size: 0.85rem; color: var(--text-muted);">
           O PWA exibe os insights e reflexões gerados pela IA no aplicativo móvel. A criação de novos registros no PWA é sincronizada com o app, onde o tutor poderá analisar suas entradas.
         </p>
