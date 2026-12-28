@@ -104,6 +104,7 @@ const GoogleDriveService = {
       map.propositoAvaliado = rec.propositoAvaliado;
     }
     if (rec.origem && String(rec.origem).trim() !== '') map.origem = rec.origem;
+    if (rec.favorito === 1 || rec.favorito === true) map.favorito = 1;
     return map;
   },
 

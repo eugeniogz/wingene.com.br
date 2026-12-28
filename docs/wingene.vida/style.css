@@ -545,6 +545,49 @@ select:focus {
   border-color: var(--pilar-a);
 }
 
+.filter-chip.chip-fav.active {
+  background: #f59e0b;
+  color: #1a1300;
+  border-color: #f59e0b;
+}
+
+.filter-chip.chip-fav.active svg {
+  fill: currentColor;
+}
+
+.entry-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-fav-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+}
+
+.btn-fav-star:hover {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  transform: scale(1.08);
+}
+
+.btn-fav-star.is-favorite {
+  color: #f59e0b;
+}
+
+.btn-fav-star.is-favorite svg {
+  fill: #f59e0b;
+}
+
 .summary-stats {
   display: flex;
   justify-content: space-between;

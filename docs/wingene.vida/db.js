@@ -143,7 +143,8 @@ const DBService = {
       propositoUuid: raw.propositoUuid || raw.proposito_uuid || null,
       proposito_uuid: raw.proposito_uuid || raw.propositoUuid || null,
       propositoAvaliado: raw.propositoAvaliado || 0,
-      origem: raw.origem || null
+      origem: raw.origem || null,
+      favorito: (raw.favorito === true || raw.favorito === 1) ? 1 : 0
     };
   },
 

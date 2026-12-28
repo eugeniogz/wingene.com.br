@@ -10,12 +10,16 @@
     currentPassword: null,
     vaultData: { registros: [] },
     activePilar: 'ALL',
+    onlyFavorites: false,
     searchQuery: '',
     editingUuid: null,
+    editingFavorite: 0,
     pendingDeleteUuid: null,
     isFirstTimeSetup: false,
     isSyncingDrive: false
   };
+
+  const FAVORITES_FILTER_PREF_KEY = 'wingene_vida_filter_favorites';
 
   // Referências DOM
   const elements = {
@@ -44,7 +48,8 @@
     btnNewEntryEmpty: document.getElementById('btnNewEntryEmpty'),
 
     searchInput: document.getElementById('searchInput'),
-    filterChips: document.querySelectorAll('.filter-chip'),
+    filterChips: document.querySelectorAll('.filter-chip[data-pilar]'),
+    btnFilterFavorites: document.getElementById('btnFilterFavorites'),
     entriesList: document.getElementById('entriesList'),
     emptyState: document.getElementById('emptyState'),
     entriesCountText: document.getElementById('entriesCountText'),
@@ -69,6 +74,7 @@
     btnCancelEntryModal: document.getElementById('btnCancelEntryModal'),
     btnCloseEntryModal: document.getElementById('btnCloseEntryModal'),
     btnSaveEntry: document.getElementById('btnSaveEntry'),
+    btnToggleEntryFavorite: document.getElementById('btnToggleEntryFavorite'),
 
     // Editor em Tela Cheia
     btnToggleExtraOptions: document.getElementById('btnToggleExtraOptions'),
@@ -1170,6 +1176,11 @@
         return false;
       }
 
+      // Filtro por favoritos
+      if (state.onlyFavorites && entry.favorito !== 1) {
+        return false;
+      }
+
       // Filtro de busca textual
       if (state.searchQuery) {
         const q = state.searchQuery.toLowerCase();
@@ -1364,6 +1375,9 @@
         `;
       }
 
+      const isFav = entry.favorito === 1;
+      const favTitle = isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos';
+
       return `
         <article class="entry-card ${pilarClass}" data-uuid="${entry.uuid}">
           <header class="entry-header">
@@ -1373,7 +1387,12 @@
               ${entry.categoria ? `<span class="tag-chip" style="font-weight:700;">${escapeHtml(entry.categoria)}</span>` : ''}
               ${propositoHtml}
             </div>
-            <time class="entry-date">${dateDisplay}</time>
+            <div class="entry-header-right">
+              <time class="entry-date">${dateDisplay}</time>
+              <button type="button" class="btn-fav-star${isFav ? ' is-favorite' : ''}" data-uuid="${entry.uuid}" title="${favTitle}" aria-label="${favTitle}" aria-pressed="${isFav ? 'true' : 'false'}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
           </header>
 
           <div class="entry-content">${escapeHtml(entry.conteudo)}</div>
@@ -1497,9 +1516,8 @@
   function updateEditorWordCount() {
     if (!elements.editorWordCount || !elements.entryConteudo) return;
     const text = elements.entryConteudo.value.trim();
-    const chars = text.length;
     const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
-    elements.editorWordCount.textContent = `${words} palavra${words === 1 ? '' : 's'} • ${chars} caractere${chars === 1 ? '' : 's'}`;
+    elements.editorWordCount.textContent = `${words} palavra${words === 1 ? '' : 's'}`;
   }
 
   function updateExtraOptionsIndicator() {
@@ -1540,8 +1558,69 @@
     }
   }
 
+  function updateEditorFavoriteButton() {
+    if (!elements.btnToggleEntryFavorite) return;
+    const isFav = state.editingFavorite === 1;
+    elements.btnToggleEntryFavorite.classList.toggle('is-favorite', isFav);
+    elements.btnToggleEntryFavorite.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+    const label = isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos';
+    elements.btnToggleEntryFavorite.title = label;
+    elements.btnToggleEntryFavorite.setAttribute('aria-label', label);
+  }
+
+  function setFavoritesFilter(active, persist = true) {
+    state.onlyFavorites = !!active;
+    if (elements.btnFilterFavorites) {
+      elements.btnFilterFavorites.classList.toggle('active', state.onlyFavorites);
+      elements.btnFilterFavorites.setAttribute('aria-pressed', state.onlyFavorites ? 'true' : 'false');
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(FAVORITES_FILTER_PREF_KEY, state.onlyFavorites ? '1' : '0');
+      } catch (_) {}
+    }
+    if (state.currentPassword) {
+      renderEntries();
+    }
+  }
+
+  function initFavoritesFilterPreference() {
+    let saved = false;
+    try {
+      saved = localStorage.getItem(FAVORITES_FILTER_PREF_KEY) === '1';
+    } catch (_) {}
+    setFavoritesFilter(saved, false);
+  }
+
+  async function toggleEntryFavorite(uuid) {
+    const idx = state.vaultData.registros.findIndex((r) => r.uuid === uuid);
+    if (idx === -1) return;
+
+    const existing = state.vaultData.registros[idx];
+    const nextFav = existing.favorito === 1 ? 0 : 1;
+    state.vaultData.registros[idx] = {
+      ...existing,
+      favorito: nextFav,
+      lastModified: new Date().toISOString(),
+      versao: (existing.versao || 1) + 1,
+      sincronizado: 0
+    };
+
+    try {
+      await DBService.persistVault(state.vaultData, state.currentPassword);
+      renderEntries();
+      if (GoogleDriveService.isConnected() || (GoogleDriveService.isLinked && GoogleDriveService.isLinked())) {
+        scheduleDebouncedDriveSync();
+      }
+    } catch (e) {
+      alert('Erro ao atualizar favorito: ' + e.message);
+    }
+  }
+
   function openNewEntryModal() {
     state.editingUuid = null;
+    state.editingFavorite = 0;
+    updateEditorFavoriteButton();
     elements.modalEntryTitle.textContent = 'Nova Entrada';
     elements.entryUuid.value = '';
     elements.entryConteudo.value = '';
@@ -1574,6 +1653,8 @@
     if (!entry) return;
 
     state.editingUuid = uuid;
+    state.editingFavorite = entry.favorito === 1 ? 1 : 0;
+    updateEditorFavoriteButton();
     elements.modalEntryTitle.textContent = 'Editar Entrada';
     elements.entryUuid.value = entry.uuid;
     elements.entryConteudo.value = entry.conteudo || '';
@@ -1660,7 +1741,8 @@
           lastModified: nowIso,
           versao: (existing.versao || 1) + 1,
           sincronizado: 0,
-          origem: existing.origem || 'pwa'
+          origem: existing.origem || 'pwa',
+          favorito: state.editingFavorite === 1 ? 1 : 0
         };
       }
     } else {
@@ -1679,7 +1761,8 @@
         lastModified: nowIso,
         versao: 1,
         sincronizado: 0,
-        origem: 'pwa'
+        origem: 'pwa',
+        favorito: state.editingFavorite === 1 ? 1 : 0
       });
       state.vaultData.registros.unshift(newEntry);
     }
@@ -2194,7 +2277,7 @@
       state.searchQuery = '';
       elements.searchInput.value = '';
       elements.filterChips.forEach((c) => c.classList.toggle('active', c.dataset.pilar === 'ALL'));
-      renderEntries();
+      setFavoritesFilter(false, true);
     });
 
     // Busca e Filtros
@@ -2202,6 +2285,12 @@
       state.searchQuery = e.target.value.trim();
       renderEntries();
     });
+
+    if (elements.btnFilterFavorites) {
+      elements.btnFilterFavorites.addEventListener('click', () => {
+        setFavoritesFilter(!state.onlyFavorites, true);
+      });
+    }
 
     elements.filterChips.forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -2211,6 +2300,13 @@
         renderEntries();
       });
     });
+
+    if (elements.btnToggleEntryFavorite) {
+      elements.btnToggleEntryFavorite.addEventListener('click', () => {
+        state.editingFavorite = state.editingFavorite === 1 ? 0 : 1;
+        updateEditorFavoriteButton();
+      });
+    }
 
     // Modais de Criação
     elements.btnNewEntryHeader.addEventListener('click', openNewEntryModal);
@@ -2280,6 +2376,12 @@
 
     // Delegação de cliques na lista de entradas
     elements.entriesList.addEventListener('click', (e) => {
+      const favBtn = e.target.closest('.btn-fav-star');
+      if (favBtn) {
+        toggleEntryFavorite(favBtn.dataset.uuid);
+        return;
+      }
+
       const editBtn = e.target.closest('.btn-edit');
       if (editBtn) {
         openEditEntryModal(editBtn.dataset.uuid);
@@ -2477,6 +2579,7 @@
   }
 
   initTheme();
+  initFavoritesFilterPreference();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initApp);
