@@ -67,6 +67,9 @@
     entryTags: document.getElementById('entryTags'),
     entryCategoria: document.getElementById('entryCategoria'),
     entryProposito: document.getElementById('entryProposito'),
+    btnTogglePropositoMeta: document.getElementById('btnTogglePropositoMeta'),
+    propositoMetaBanner: document.getElementById('propositoMetaBanner'),
+    propositoMetaText: document.getElementById('propositoMetaText'),
     btnOpenNewPropositoModal: document.getElementById('btnOpenNewPropositoModal'),
     modalAiPreviewBox: document.getElementById('modalAiPreviewBox'),
     modalAiPreviewComment: document.getElementById('modalAiPreviewComment'),
@@ -1437,6 +1440,33 @@
     if (selectedUuid) {
       elements.entryProposito.value = selectedUuid;
     }
+    updatePropositoMetaUI(true);
+  }
+
+  function updatePropositoMetaUI(collapse = false) {
+    if (!elements.btnTogglePropositoMeta || !elements.propositoMetaBanner || !elements.propositoMetaText) return;
+    const uuid = elements.entryProposito ? elements.entryProposito.value : '';
+    const propositos = (state.vaultData && state.vaultData.propositos) || [];
+    const prop = uuid ? propositos.find((p) => p && String(p.uuid) === String(uuid)) : null;
+    const desc = prop && prop.descricao ? prop.descricao.trim() : '';
+
+    if (!desc) {
+      elements.btnTogglePropositoMeta.classList.add('hidden');
+      elements.btnTogglePropositoMeta.classList.remove('active');
+      elements.btnTogglePropositoMeta.setAttribute('aria-expanded', 'false');
+      elements.propositoMetaBanner.classList.add('hidden');
+      elements.propositoMetaText.textContent = '';
+      return;
+    }
+
+    elements.btnTogglePropositoMeta.classList.remove('hidden');
+    elements.propositoMetaText.textContent = desc;
+    const eixo = (prop.eixo || 'v').toLowerCase();
+    elements.propositoMetaBanner.className = `proposito-meta-banner pilar-${eixo}${collapse || elements.propositoMetaBanner.classList.contains('hidden') ? ' hidden' : ''}`;
+    if (collapse) {
+      elements.btnTogglePropositoMeta.classList.remove('active');
+      elements.btnTogglePropositoMeta.setAttribute('aria-expanded', 'false');
+    }
   }
 
   function openQuickPropositoModal() {
@@ -2305,6 +2335,22 @@
       elements.btnToggleEntryFavorite.addEventListener('click', () => {
         state.editingFavorite = state.editingFavorite === 1 ? 0 : 1;
         updateEditorFavoriteButton();
+      });
+    }
+
+    if (elements.entryProposito) {
+      elements.entryProposito.addEventListener('change', () => {
+        updatePropositoMetaUI(true);
+      });
+    }
+
+    if (elements.btnTogglePropositoMeta) {
+      elements.btnTogglePropositoMeta.addEventListener('click', () => {
+        if (!elements.propositoMetaBanner) return;
+        const willShow = elements.propositoMetaBanner.classList.contains('hidden');
+        elements.propositoMetaBanner.classList.toggle('hidden', !willShow);
+        elements.btnTogglePropositoMeta.classList.toggle('active', willShow);
+        elements.btnTogglePropositoMeta.setAttribute('aria-expanded', willShow ? 'true' : 'false');
       });
     }
 

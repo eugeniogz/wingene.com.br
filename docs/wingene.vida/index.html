@@ -233,12 +233,18 @@
             <label for="entryProposito" class="context-group-label">Propósito</label>
             <button type="button" class="btn-text-action" id="btnOpenNewPropositoModal" title="Cadastrar novo propósito">+ Novo</button>
           </div>
-          <div class="editor-input-wrapper">
+          <div class="editor-input-wrapper editor-proposito-input-row">
             <select id="entryProposito" class="editor-inline-input">
               <option value="">(Nenhum propósito)</option>
             </select>
+            <button type="button" id="btnTogglePropositoMeta" class="btn-icon btn-proposito-meta hidden" title="Ver meta e frequência do propósito" aria-label="Ver meta e frequência do propósito" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </button>
           </div>
         </div>
+      </div>
+      <div id="propositoMetaBanner" class="proposito-meta-banner hidden">
+        <span id="propositoMetaText"></span>
       </div>
     </div>
 

@@ -588,6 +588,44 @@ select:focus {
   fill: #f59e0b;
 }
 
+.editor-proposito-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.editor-proposito-input-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-proposito-meta {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.btn-proposito-meta.active,
+.btn-proposito-meta:hover {
+  color: #38bdf8;
+}
+
+.proposito-meta-banner {
+  max-width: 960px;
+  margin: 0.5rem auto 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid #38bdf8;
+}
+
+.proposito-meta-banner.pilar-v { border-left-color: var(--pilar-v); }
+.proposito-meta-banner.pilar-i { border-left-color: var(--pilar-i); }
+.proposito-meta-banner.pilar-d { border-left-color: var(--pilar-d); }
+.proposito-meta-banner.pilar-a { border-left-color: var(--pilar-a); }
+
 .summary-stats {
   display: flex;
   justify-content: space-between;
