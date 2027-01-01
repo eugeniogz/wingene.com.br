@@ -95,6 +95,7 @@
     newPropositoTitulo: document.getElementById('newPropositoTitulo'),
     newPropositoEixoSelector: document.getElementById('newPropositoEixoSelector'),
     newPropositoDescricao: document.getElementById('newPropositoDescricao'),
+    newPropositoFocoAtual: document.getElementById('newPropositoFocoAtual'),
 
     deleteModal: document.getElementById('deleteModal'),
     btnCancelDelete: document.getElementById('btnCancelDelete'),
@@ -1426,14 +1427,25 @@
   function populatePropositoSelect(selectedUuid = null) {
     if (!elements.entryProposito) return;
     const propositos = state.vaultData.propositos || [];
-    // Filtra não deletados
-    const disponiveis = propositos.filter((p) => p && p.deletado !== 1);
+    // Filtra não deletados e coloca o Foco atual sempre em primeiro
+    const disponiveis = propositos
+      .filter((p) => p && p.deletado !== 1)
+      .slice()
+      .sort((a, b) => {
+        const aFoco = (a.foco_atual === 1 || a.focoAtual === 1) ? 1 : 0;
+        const bFoco = (b.foco_atual === 1 || b.focoAtual === 1) ? 1 : 0;
+        return bFoco - aFoco;
+      });
 
     let html = '<option value="">(Nenhum propósito selecionado)</option>';
     disponiveis.forEach((p) => {
       const eixo = (p.eixo || 'V').toUpperCase();
+      const isFoco = p.foco_atual === 1 || p.focoAtual === 1;
+      const isManutencao = p.em_manutencao === 1 || p.emManutencao === 1;
+      const prefix = isFoco ? '★ Foco atual · ' : '';
+      const suffix = !isFoco && isManutencao ? ' (Manutenção)' : '';
       const isSel = selectedUuid && String(p.uuid) === String(selectedUuid) ? 'selected' : '';
-      html += `<option value="${escapeHtml(p.uuid)}" ${isSel}>[${eixo}] ${escapeHtml(p.titulo)}</option>`;
+      html += `<option value="${escapeHtml(p.uuid)}" ${isSel}>${prefix}[${eixo}] ${escapeHtml(p.titulo)}${suffix}</option>`;
     });
 
     elements.entryProposito.innerHTML = html;
@@ -1473,6 +1485,7 @@
     if (!elements.quickPropositoModal) return;
     if (elements.newPropositoTitulo) elements.newPropositoTitulo.value = '';
     if (elements.newPropositoDescricao) elements.newPropositoDescricao.value = '';
+    if (elements.newPropositoFocoAtual) elements.newPropositoFocoAtual.checked = false;
 
     // Sugere o mesmo pilar atualmente selecionado no modal de entrada
     const selectedOption = elements.modalPilarSelector.querySelector('.pilar-option.selected');
@@ -1509,8 +1522,20 @@
     }
 
     const desc = elements.newPropositoDescricao ? elements.newPropositoDescricao.value.trim() : '';
+    const isFocoAtual = Boolean(elements.newPropositoFocoAtual && elements.newPropositoFocoAtual.checked);
     const selEixo = elements.newPropositoEixoSelector ? elements.newPropositoEixoSelector.querySelector('.pilar-option.selected') : null;
     const eixo = selEixo ? selEixo.dataset.eixo : 'V';
+
+    state.vaultData.propositos = state.vaultData.propositos || [];
+    if (isFocoAtual) {
+      state.vaultData.propositos.forEach((p) => {
+        if (p && (p.foco_atual === 1 || p.focoAtual === 1)) {
+          p.foco_atual = 0;
+          p.focoAtual = 0;
+          p.sincronizado = 0;
+        }
+      });
+    }
 
     const novoProp = {
       id: null,
@@ -1518,16 +1543,19 @@
       titulo: titulo,
       descricao: desc,
       eixo: eixo,
+      categoria_codigo: '',
       categoriaCodigo: '',
       dataCriacao: new Date().toISOString(),
+      justificativa_ia: '',
       justificativaIA: '',
       progresso: 0,
       status: 0,
+      foco_atual: isFocoAtual ? 1 : 0,
+      em_manutencao: 0,
       sincronizado: 0,
       deletado: 0
     };
 
-    state.vaultData.propositos = state.vaultData.propositos || [];
     state.vaultData.propositos.push(novoProp);
 
     await DBService.persistVault(state.vaultData, state.currentPassword);
