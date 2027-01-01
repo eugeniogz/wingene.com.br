@@ -519,9 +519,13 @@
             }
           });
           const localPropsFast = state.vaultData.propositos || [];
+          const hasCachedPropsFile = Boolean(
+            fileHashCache[GoogleDriveService.PROPOSITOS_FILENAME] &&
+            fileHashCache[GoogleDriveService.PROPOSITOS_FILENAME].id
+          );
           const needsUploadPropsFast =
             localPropsFast.some((p) => p.sincronizado === 0) ||
-            (!fileHashCache[GoogleDriveService.PROPOSITOS_FILENAME] && localPropsFast.length > 0);
+            (!hasCachedPropsFile && localPropsFast.length > 0);
 
           if (fastDirtyYears.size === 0 && !needsUploadPropsFast) {
             console.log('[Drive] Fast-path (files.get 5u): remoto e local inalterados.');
@@ -531,10 +535,14 @@
             return;
           }
 
-          let staleIdDetected = false;
+          // Se precisa subir propósitos mas ainda não tem o fileId em cache,
+          // cai para a sincronização completa para localizar/mesclar propositos_backup.json
+          // sem risco de criar arquivo duplicado na nuvem.
+          let staleIdDetected = needsUploadPropsFast && !hasCachedPropsFile;
           const uploadedFastMap = new Map();
           const cachedRef = (name) => (fileHashCache[name] && fileHashCache[name].id ? { id: fileHashCache[name].id, name } : null);
 
+          if (!staleIdDetected) {
           try {
             if (fastDirtyYears.size > 0) {
               const grouped = new Map();
@@ -572,14 +580,14 @@
                 localPropsFast,
                 drivePassword,
                 propRef,
-                !propRef,
+                false,
                 true
               );
               if (upPropMeta) {
                 fileHashCache[GoogleDriveService.PROPOSITOS_FILENAME] = GoogleDriveService.fileToCacheEntry(upPropMeta);
                 uploadedFastMap.set(GoogleDriveService.PROPOSITOS_FILENAME, upPropMeta);
+                localPropsFast.forEach((p) => (p.sincronizado = 1));
               }
-              localPropsFast.forEach((p) => (p.sincronizado = 1));
             }
 
             await DBService.persistVault(state.vaultData, state.currentPassword);
@@ -608,6 +616,7 @@
             } else {
               throw fastErr;
             }
+          }
           }
           if (!staleIdDetected) return;
         }
@@ -1080,10 +1089,10 @@
           if (upMeta) {
             fileHashCache[propFileName] = GoogleDriveService.fileToCacheEntry(upMeta);
             uploadedMetaMap.set(propFileName, upMeta);
+            localProps.forEach((p) => (p.sincronizado = 1));
+            propLocalModified = true;
+            didUploadRemote = true;
           }
-          localProps.forEach((p) => (p.sincronizado = 1));
-          propLocalModified = true;
-          didUploadRemote = true;
         }
 
         if (propLocalModified) {
